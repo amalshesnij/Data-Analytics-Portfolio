@@ -1,51 +1,50 @@
-# Data Analytics Portfolio
+# Credit Card Spend & Repayment Analysis (Python)
 
-Hi, I'm **Amal Shesnij** — a Finance & Operations Coordinator transitioning into Data Analytics.
+Exploratory analysis of credit card data for a bank: 100 customers, 1,500 spend transactions and 1,500 repayments (2004–2006). The goal is to understand customer spend and repayment behaviour, estimate the bank's monthly interest profit, and identify the most valuable customers.
 
-I currently work in financial operations at a garment manufacturing company, handling reconciliation, GST compliance, and P&L reporting. Alongside that, I've been building technical analytics skills — SQL, Power BI, Excel, and Python — to move into a data-focused role. This repository is where that work lives.
+**Author:** Amal Shesnij | **Tools:** Python, pandas, NumPy, Matplotlib | **Notebook:** [`Credit_Card_Analysis.ipynb`](Credit_Card_Analysis.ipynb)
 
-My background gives me something most entry-level analytics candidates don't have: real experience reading financial statements, reconciling multi-party ledgers, and translating raw numbers into decisions that matter to a business. I'm now pairing that with the technical toolkit to work with data at scale.
+## Business problem
+The CEO of PSPD Bank wants to understand customer spend and repayment behaviour to support decisions on collections, risk and proactive customer offers.
 
----
+## Data
+| Sheet | Rows | Contents |
+|---|---|---|
+| Customer Acquisition | 100 | Age, city, card product, credit limit, company, segment |
+| Spend | 1,500 | Transaction date, spend category, amount |
+| Repayment | 1,500 | Repayment date and amount |
 
-## What's in this repository
+## Approach
+1. **Applied the case's business rules:** replaced under-18 ages with the mean age, set spend above the card limit to 50% of the limit, and capped repayments at the limit.
+2. **Built monthly summaries** of spend and repayment, and calculated bank profit as 2.9% interest on positive net monthly repayment.
+3. **Analysed spend** by category, city, card product, age group and calendar month.
+4. **Wrote a reusable function**, `top10_customers(product, period)`, that returns the top 10 customers by repayment in each city for any card product, by year or by month.
 
-| Folder | Contents |
+## Key findings
+| Area | Finding |
 |---|---|
-| [`SQL/`](./SQL) | Case studies covering joins, aggregation, and business-question-driven queries |
-| [`Excel/`](./Excel) | Data cleaning, pivot analysis, and business reporting in Excel |
-| [`PowerBI/`](./PowerBI) | Interactive dashboards with KPIs, trend analysis, and drill-downs |
-| `Python/` | *In progress — Python certification exam scheduled mid-August 2026* |
+| Data quality | 25 customers under 18; 591 spend rows and 604 repayments above the card limit (corrected per the case rules) |
+| Scale | Average monthly spend 7.62M; average monthly repayment 8.28M |
+| Bank profit | **929,363** at 2.9% monthly interest (21 of 30 months profitable) |
+| Top categories | Petrol, Camera, Food, Air tickets, Train tickets |
+| Top city | **Cochin** has the highest spend |
+| Card products | Gold holders lead spend in 6 of 8 cities; Platinum leads in Chennai and narrowly in Trivandrum |
+| Seasonality | Spend is highest from January to May; petrol spikes in November |
+| Top customer | A61, with 9.67M in total repayments |
+
+## Assumptions and limitations
+- The Excel workbook was used as the official source; the CSV files contain different values.
+- "Platimum" was corrected to "Platinum".
+- Monthly averages cover the 30 months that have transactions.
+- Replacing under-18 ages with the mean age (37.46) places those customers in the 30–39 band, which inflates that group's spend.
+- The case defines profit as interest on positive net repayment; in practice, card issuers earn interest on unpaid balances.
+
+## How to run
+```bash
+pip install pandas numpy matplotlib openpyxl jupyter
+jupyter notebook Credit_Card_Analysis.ipynb
+```
+The dataset and case brief belong to AnalytixLabs and are not included in this repository. Place `Credit Card Data.xlsx` in the same folder as the notebook to run it.
 
 ---
-
-## Projects
-
-### SQL
-- **[Retail Data Analysis](./SQL/Retail-Data-Analysis)** — customer, product, and transaction analysis for a retail dataset
-- **[Mobile Manufacturing](./SQL/Mobile-Manufacturing)** — database design and query case study for a manufacturing scenario
-
-### Excel
-- **[Sports Data Analysis](./Excel/Sports-Data-Analysis)** — data cleaning and insight extraction from sports performance data
-- **[Consumer Complaint Analysis](./Excel/Consumer-Complaint-Analysis)** — complaint trend analysis using pivot tables and Excel formulas
-
-### Power BI
-- **[Basic Case Study](./PowerBI/Basic-Case-Study)** — retail sales dashboard with KPI cards, weekly revenue trend, and zone/product breakdowns
-- **[Ecommerce Case Study](./PowerBI/Ecommerce-Case-Study)** — 4-page ecommerce dashboard covering revenue overview, pricing & promotion analysis, search & recommendation views, and top brand performance
-
----
-
-## Tools & Skills
-
-`SQL` · `Power BI` · `Microsoft Excel` · `Python (in progress)` · `DAX` · `Data Cleaning` · `Business Reporting`
-
----
-
-## About Me
-
-- B.Com, St. Joseph's College (Autonomous), Bengaluru
-- Currently: Finance & Operations Coordinator, Rich Habits Clothing India
-- AnalytixLabs Data Analytics certification (in progress)
-- Based in Bengaluru, India
-
-Feel free to explore any project folder — each includes the problem statement, source files, and (where applicable) dashboard screenshots.
+*Case study from the AnalytixLabs Python for Data Science programme.*
